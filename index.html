@@ -561,6 +561,7 @@
     </div>
   </footer>
 
+  <!-- MODAL FLYER HISTORIA (VERTICAL 320x568) -->
   <div id="flyerModalContainer" class="fixed inset-0 bg-black/95 flex items-center justify-center z-50 hidden p-3 overflow-y-auto backdrop-blur-xl">
     <div class="glass-card p-5 rounded-3xl max-w-sm w-full space-y-4 border border-emerald-500/40 my-auto text-xs shadow-2xl">
       <div class="flex justify-between items-center border-b border-emerald-900/50 pb-3">
@@ -633,6 +634,80 @@
       <div class="pt-2">
         <button onclick="downloadFlyerImage()" class="w-full bg-gradient-to-r from-emerald-400 to-green-500 hover:from-emerald-300 hover:to-green-400 text-black font-black py-3 rounded-xl transition shadow-xl text-xs flex items-center justify-center gap-2">
           <span>📸 Descargar o Compartir Historia</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL FLYER FORMATO POST DE FACEBOOK (480x390 con estadísticas separadas por equipo) -->
+  <div id="fbPostModalContainer" class="fixed inset-0 bg-black/95 flex items-center justify-center z-50 hidden p-3 overflow-y-auto backdrop-blur-xl">
+    <div class="glass-card p-5 rounded-3xl max-w-xl w-full space-y-4 border border-sky-500/40 my-auto text-xs shadow-2xl">
+      <div class="flex justify-between items-center border-b border-emerald-900/50 pb-3">
+        <h3 class="text-xs sm:text-sm font-black text-sky-400 uppercase tracking-wider flex items-center gap-2">
+          <span>📘</span> Formato Post de Facebook
+        </h3>
+        <button onclick="closeModal('fbPostModalContainer')" class="text-slate-400 hover:text-white font-bold text-sm px-2 py-1 bg-emerald-950/40 rounded-lg">✕</button>
+      </div>
+
+      <div class="overflow-x-auto pb-1">
+        <div id="fbPostCaptureArea" class="w-[480px] h-[390px] mx-auto rounded-2xl p-4 flex flex-col justify-between relative overflow-hidden shadow-2xl text-white font-sans border border-white/15" style="background: linear-gradient(135deg, rgba(4,12,24,0.94) 0%, rgba(6,28,20,0.92) 55%, rgba(3,8,16,0.97) 100%), url('https://images.unsplash.com/photo-1518091043644-c1d4457512c6?q=80&w=800&auto=format&fit=crop') center/cover;">
+          
+          <!-- Encabezado tipo publicación de Facebook -->
+          <div class="relative z-10 flex items-center justify-between gap-3 border-b border-white/15 pb-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <img id="fbPostTournamentLogo" src="" class="w-8 h-8 rounded-full object-cover border border-emerald-400/60 bg-black shrink-0" onerror="this.src=FALLBACK_LOGO" alt="Logo Torneo">
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span id="fbPostTournamentTitle" class="text-xs font-black uppercase tracking-wider text-white truncate">TORNEO OFICIAL</span>
+                  <span class="bg-sky-500/20 text-sky-300 border border-sky-400/40 text-[8px] font-black uppercase px-1.5 py-0.5 rounded">RESULTADO</span>
+                </div>
+                <p id="fbPostRoundSub" class="text-[10px] text-emerald-300 font-bold uppercase tracking-wide truncate">FECHA 1 • CATEGORÍA</p>
+              </div>
+            </div>
+            <span class="text-[9px] font-black uppercase tracking-widest text-slate-300 bg-black/60 px-2.5 py-1 rounded-full border border-white/15 shrink-0">KANCHAPRO</span>
+          </div>
+
+          <!-- Centro: Local (escudo + sus goles/tarjetas), Marcador/VS, Visitante (escudo + sus goles/tarjetas) -->
+          <div class="relative z-10 my-auto grid grid-cols-7 items-start gap-2 py-1.5">
+            <!-- Columna Local -->
+            <div class="col-span-3 flex flex-col items-center text-center space-y-1">
+              <div class="w-16 h-16 rounded-2xl bg-black/75 border border-white/20 flex items-center justify-center p-2 shadow-lg">
+                <img id="fbPostHomeLogo" src="" class="w-full h-full object-contain" onerror="this.src=FALLBACK_LOGO" alt="Local">
+              </div>
+              <span id="fbPostHomeName" class="text-[11px] font-black uppercase text-white leading-tight line-clamp-2 px-1">Equipo Local</span>
+              <div id="fbPostHomeStats" class="w-full bg-black/75 border border-emerald-500/25 rounded-lg px-2 py-1 text-[9px] text-slate-200 font-semibold text-left space-y-0.5 hidden max-h-[84px] overflow-hidden"></div>
+            </div>
+
+            <!-- Marcador o VS -->
+            <div class="col-span-1 flex flex-col items-center justify-center text-center pt-3">
+              <div id="fbPostScoreBox" class="bg-black/85 border-2 border-emerald-400/70 rounded-xl px-1.5 py-2 shadow-[0_0_20px_rgba(16,185,129,0.35)] min-w-[64px]">
+                <span id="fbPostScoreText" class="text-sm font-black italic text-emerald-300 block leading-none">VS</span>
+                <span id="fbPostStatusLabel" class="text-[8px] font-black uppercase tracking-wider text-slate-300 block mt-1">PROGRAMADO</span>
+              </div>
+            </div>
+
+            <!-- Columna Visitante -->
+            <div class="col-span-3 flex flex-col items-center text-center space-y-1">
+              <div class="w-16 h-16 rounded-2xl bg-black/75 border border-white/20 flex items-center justify-center p-2 shadow-lg">
+                <img id="fbPostAwayLogo" src="" class="w-full h-full object-contain" onerror="this.src=FALLBACK_LOGO" alt="Visitante">
+              </div>
+              <span id="fbPostAwayName" class="text-[11px] font-black uppercase text-white leading-tight line-clamp-2 px-1">Equipo Visitante</span>
+              <div id="fbPostAwayStats" class="w-full bg-black/75 border border-emerald-500/25 rounded-lg px-2 py-1 text-[9px] text-slate-200 font-semibold text-left space-y-0.5 hidden max-h-[84px] overflow-hidden"></div>
+            </div>
+          </div>
+
+          <!-- Pie: Fecha, Hora y Sede -->
+          <div class="relative z-10 flex items-center justify-between gap-2 bg-black/80 border border-white/15 rounded-xl px-3 py-2 text-[10px] font-bold text-slate-200">
+            <span id="fbPostSchedule" class="truncate">🗓️ Por confirmar</span>
+            <span id="fbPostVenue" class="text-emerald-300 font-extrabold uppercase truncate">📍 Sede oficial</span>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="pt-1">
+        <button onclick="downloadFbPostImage()" class="w-full bg-gradient-to-r from-sky-400 to-blue-500 hover:from-sky-300 hover:to-blue-400 text-black font-black py-3 rounded-xl transition shadow-xl text-xs flex items-center justify-center gap-2">
+          <span>📘 Descargar o Compartir Post de Facebook</span>
         </button>
       </div>
     </div>
@@ -1497,7 +1572,10 @@
                   </div>
                   ${infoText ? `<div class="text-[10px] text-slate-400 text-center font-semibold truncate">🗓️ ${infoText}</div>` : ''}
                   
-                  <div class="flex items-center justify-end gap-2 pt-1">
+                  <div class="flex flex-wrap items-center justify-end gap-2 pt-1">
+                    <button onclick="openMatchFbPostModal('${m.id}')" class="no-capture-btn text-[9px] px-3 py-1.5 bg-gradient-to-r from-sky-400 to-blue-500 hover:from-sky-300 hover:to-blue-400 text-black font-black rounded-lg transition flex items-center gap-1.5 shadow">
+                      <span>📘</span> Post Facebook
+                    </button>
                     <button onclick="openMatchFlyerModal('${m.id}')" class="no-capture-btn text-[9px] px-3 py-1.5 bg-gradient-to-r from-emerald-400 to-green-500 hover:from-emerald-300 hover:to-green-400 text-black font-black rounded-lg transition flex items-center gap-1.5 shadow">
                       <span>📱</span> Flyer Historia
                     </button>
@@ -1512,6 +1590,130 @@
         </div>
       `;
       }).join('');
+    }
+
+    function buildTeamIncidentItems(teamId, playerStats) {
+      const items = [];
+      const teamPlayers = pubData.players.filter(p => p.team_id === teamId);
+      teamPlayers.forEach(p => {
+        const st = playerStats[p.id];
+        if (!st) return;
+        const icons = [];
+        if (st.goals > 0) icons.push(`⚽${st.goals > 1 ? ' x' + st.goals : ''}`);
+        if (st.yellows > 0) icons.push(`🟨${st.yellows > 1 ? ' x' + st.yellows : ''}`);
+        if (st.blues > 0) icons.push(`🟦${st.blues > 1 ? ' x' + st.blues : ''}`);
+        if (st.reds > 0) icons.push(`🟥${st.reds > 1 ? ' x' + st.reds : ''}`);
+        if (icons.length > 0) {
+          items.push(`<div class="truncate"><span class="text-white font-bold">${p.name}</span> <span class="text-emerald-300 font-black">${icons.join(' ')}</span></div>`);
+        }
+      });
+      return items.join('');
+    }
+
+    function openMatchFbPostModal(matchId) {
+      const match = pubData.matches.find(m => m.id === matchId);
+      if (!match) return;
+
+      const teams = pubData.teams;
+      const cat = pubData.categories.find(c => c.id === currentPublicCatId);
+      const hTeam = teams.find(t => t.id === match.home_team) || { name: 'Local' };
+      const aTeam = teams.find(t => t.id === match.away_team) || { name: 'Visitante' };
+
+      const catName = cat ? (cat.name || cat.nombre || 'TORNEO OFICIAL') : 'TORNEO OFICIAL';
+      const roundText = (match.round_name || 'PARTIDO OFICIAL').toUpperCase();
+      const catSub = cat && cat.category_name ? ` • ${cat.category_name.toUpperCase()}` : '';
+
+      document.getElementById('fbPostTournamentLogo').src = (cat && cat.logo) ? cat.logo : FALLBACK_LOGO;
+      document.getElementById('fbPostTournamentTitle').textContent = catName.toUpperCase();
+      document.getElementById('fbPostRoundSub').textContent = `${roundText}${catSub}`;
+
+      document.getElementById('fbPostHomeName').textContent = hTeam.name;
+      document.getElementById('fbPostHomeLogo').src = hTeam.logo || FALLBACK_LOGO;
+      document.getElementById('fbPostAwayName').textContent = aTeam.name;
+      document.getElementById('fbPostAwayLogo').src = aTeam.logo || FALLBACK_LOGO;
+
+      const scoreTextEl = document.getElementById('fbPostScoreText');
+      const statusLabelEl = document.getElementById('fbPostStatusLabel');
+      const homeStatsEl = document.getElementById('fbPostHomeStats');
+      const awayStatsEl = document.getElementById('fbPostAwayStats');
+
+      if (match.played) {
+        scoreTextEl.textContent = `${match.home_score ?? 0} - ${match.away_score ?? 0}`;
+        statusLabelEl.textContent = 'FINALIZADO';
+
+        const playerStats = match.match_details?.playerStats || {};
+        const homeHtml = buildTeamIncidentItems(hTeam.id, playerStats);
+        const awayHtml = buildTeamIncidentItems(aTeam.id, playerStats);
+
+        if (homeHtml) {
+          homeStatsEl.innerHTML = homeHtml;
+          homeStatsEl.classList.remove('hidden');
+        } else {
+          homeStatsEl.innerHTML = '';
+          homeStatsEl.classList.add('hidden');
+        }
+
+        if (awayHtml) {
+          awayStatsEl.innerHTML = awayHtml;
+          awayStatsEl.classList.remove('hidden');
+        } else {
+          awayStatsEl.innerHTML = '';
+          awayStatsEl.classList.add('hidden');
+        }
+      } else {
+        scoreTextEl.textContent = 'VS';
+        statusLabelEl.textContent = match.match_time ? `${match.match_time} HS` : 'PRÓXIMO';
+        homeStatsEl.innerHTML = '';
+        homeStatsEl.classList.add('hidden');
+        awayStatsEl.innerHTML = '';
+        awayStatsEl.classList.add('hidden');
+      }
+
+      const scheduleParts = [match.match_day, match.match_time ? `${match.match_time} HS` : null].filter(Boolean);
+      document.getElementById('fbPostSchedule').textContent = `🗓️ ${scheduleParts.length ? scheduleParts.join(' • ') : 'Horario a confirmar'}`;
+      document.getElementById('fbPostVenue').textContent = `📍 ${(match.match_venue || 'Sede oficial').toUpperCase()}`;
+
+      openModal('fbPostModalContainer');
+    }
+
+    async function downloadFbPostImage() {
+      const area = document.getElementById('fbPostCaptureArea');
+      try {
+        const canvas = await html2canvas(area, {
+          scale: 2,
+          useCORS: true,
+          backgroundColor: '#030704',
+          scrollX: 0,
+          scrollY: 0
+        });
+
+        canvas.toBlob(async (blob) => {
+          if (!blob) return;
+          const file = new File([blob], "Post_Facebook_KanchaPro.png", { type: 'image/png' });
+
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            try {
+              await navigator.share({
+                files: [file],
+                title: 'KanchaPro — Post Facebook',
+                text: '⚽ Compartido desde KanchaPro 🏆'
+              });
+              return;
+            } catch (e) {
+              if (e.name !== 'AbortError') console.log(e);
+            }
+          }
+
+          const link = document.createElement('a');
+          link.href = URL.createObjectURL(blob);
+          link.download = 'Post_Facebook_KanchaPro.png';
+          link.click();
+          showToast("¡Post para Facebook generado con éxito!", "success");
+        }, 'image/png');
+      } catch (err) {
+        console.error(err);
+        showToast("Error al generar el post para Facebook", "error");
+      }
     }
 
     function openMatchFlyerModal(matchId) {
