@@ -38,24 +38,52 @@
     :root {
       --theme-color: #10b981;
       --theme-glow: rgba(16, 185, 129, 0.2);
-    }
-    body {
-      font-family: 'Montserrat', sans-serif;
-      background-color: #030704;
-      color: #ecfdf5;
-      background-image: 
+      --bg-body: #030704;
+      --bg-body-image:
         radial-gradient(circle at 50% -20%, rgba(16, 185, 129, 0.18) 0%, transparent 50%),
         radial-gradient(circle at 100% 100%, rgba(5, 46, 22, 0.4) 0%, transparent 40%);
+      --text-main: #ecfdf5;
+      --glass-bg: rgba(6, 15, 10, 0.85);
+      --glass-border: var(--theme-color, rgba(16, 185, 129, 0.25));
+      --glass-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      --header-bg: rgba(3, 7, 4, 0.9);
+      --surface-dark: #06120a;
+      --surface-deep: #030704;
+    }
+
+    html.light-mode {
+      --bg-body: #f1f5f9;
+      --bg-body-image:
+        radial-gradient(circle at 50% -20%, rgba(16, 185, 129, 0.16) 0%, transparent 55%),
+        radial-gradient(circle at 100% 100%, rgba(16, 185, 129, 0.12) 0%, transparent 45%);
+      --text-main: #0f172a;
+      --glass-bg: rgba(255, 255, 255, 0.9);
+      --glass-border: rgba(16, 185, 129, 0.35);
+      --glass-shadow: 0 14px 32px -12px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      --header-bg: rgba(255, 255, 255, 0.92);
+      --surface-dark: #f8fafc;
+      --surface-deep: #e2e8f0;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      background-image: var(--bg-body-image);
       background-attachment: fixed;
       -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
+
     .glass-card {
-      background: rgba(6, 15, 10, 0.85);
+      background: var(--glass-bg);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
-      border: 1px solid var(--theme-color, rgba(16, 185, 129, 0.25));
-      box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
+
     .glass-card-hover {
       transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
     }
@@ -64,6 +92,7 @@
       box-shadow: 0 20px 50px -10px var(--theme-glow, rgba(16, 185, 129, 0.3));
       transform: translateY(-2px);
     }
+
     .btn-theme {
       transition: all 0.2s ease;
       box-shadow: 0 4px 20px -4px var(--theme-glow, rgba(16, 185, 129, 0.4));
@@ -71,14 +100,91 @@
     .btn-theme:active {
       transform: scale(0.97);
     }
+
     .tab-active {
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.3) 0%, rgba(5, 150, 105, 0.2) 100%);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.28) 0%, rgba(5, 150, 105, 0.18) 100%);
       border: 1px solid var(--theme-color, #10b981);
-      color: #34d399;
-      box-shadow: 0 4px 20px rgba(16, 185, 129, 0.25);
+      color: #059669;
+      box-shadow: 0 4px 20px rgba(16, 185, 129, 0.22);
     }
+    html:not(.light-mode) .tab-active {
+      color: #34d399;
+    }
+
+    /* Ajustes específicos para Modo Claro */
+    html.light-mode header {
+      background-color: var(--header-bg) !important;
+      border-color: #cbd5e1 !important;
+    }
+    html.light-mode footer {
+      background-color: #ffffff !important;
+      border-color: #cbd5e1 !important;
+      color: #475569 !important;
+    }
+    html.light-mode input,
+    html.light-mode select {
+      background-color: #ffffff !important;
+      color: #0f172a !important;
+      border-color: #cbd5e1 !important;
+    }
+    html.light-mode #publicCategorySelect {
+      color: #047857 !important;
+    }
+    html.light-mode .text-white {
+      color: #0f172a !important;
+    }
+    html.light-mode .text-slate-200,
+    html.light-mode .text-slate-300 {
+      color: #334155 !important;
+    }
+    html.light-mode .text-slate-400 {
+      color: #64748b !important;
+    }
+    html.light-mode .bg-\[\#030704\],
+    html.light-mode .bg-\[\#030704\]\/90,
+    html.light-mode .bg-\[\#030704\]\/95 {
+      background-color: #f8fafc !important;
+      border-color: #cbd5e1 !important;
+    }
+    html.light-mode .bg-\[\#06120a\],
+    html.light-mode .bg-\[\#06120a\]\/50 {
+      background-color: #ffffff !important;
+      border-color: #e2e8f0 !important;
+    }
+    html.light-mode thead.bg-\[\#030704\] {
+      background-color: #e2e8f0 !important;
+      color: #334155 !important;
+    }
+    html.light-mode .bg-black {
+      background-color: #f1f5f9 !important;
+      color: #0f172a !important;
+    }
+    html.light-mode .bg-emerald-950\/60,
+    html.light-mode .bg-emerald-950\/50,
+    html.light-mode .bg-emerald-950\/40,
+    html.light-mode .bg-emerald-950\/30 {
+      background-color: #ecfdf5 !important;
+      border-color: #a7f3d0 !important;
+    }
+    html.light-mode .from-emerald-950\/90.via-emerald-900\/50.to-emerald-950\/90 {
+      background-image: linear-gradient(to right, #ecfdf5, #d1fae5, #ecfdf5) !important;
+      border-color: #6ee7b7 !important;
+    }
+    html.light-mode .adsense-sponsor-container {
+      background: #ffffff;
+      border-color: #cbd5e1;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+    html.light-mode .adsense-banner-img {
+      background: #f8fafc;
+    }
+    /* Mantener contraste blanco en botones de gradiente oscuro/colorido */
+    html.light-mode #headerInstagramBtn {
+      color: #ffffff !important;
+    }
+
     .scrollbar-thin::-webkit-scrollbar { width: 5px; height: 5px; }
-    .scrollbar-thin::-webkit-scrollbar-track { background: #030704; }
+    .scrollbar-thin::-webkit-scrollbar-track { background: var(--surface-deep); }
     .scrollbar-thin::-webkit-scrollbar-thumb { background: rgba(16, 185, 129, 0.4); border-radius: 4px; }
     .scrollbar-thin::-webkit-scrollbar-thumb:hover { background: #10b981; }
     
@@ -136,6 +242,18 @@
       background: #030704;
     }
   </style>
+
+  <!-- Aplicar tema antes del primer render para evitar parpadeo -->
+  <script>
+    (function () {
+      const savedMode = localStorage.getItem('kancha_theme_mode');
+      const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+      const isLight = savedMode ? savedMode === 'light' : prefersLight;
+      if (isLight) {
+        document.documentElement.classList.add('light-mode');
+      }
+    })();
+  </script>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-emerald-500 selection:text-black">
 
@@ -192,6 +310,24 @@
       }, 3500);
     }
 
+    function updateThemeToggleButton() {
+      const btn = document.getElementById('themeToggleBtn');
+      if (!btn) return;
+      const isLight = document.documentElement.classList.contains('light-mode');
+      btn.innerHTML = isLight
+        ? '<span>🌙</span> <span class="text-[10px] hidden sm:inline font-extrabold tracking-wide">Oscuro</span>'
+        : '<span>☀️</span> <span class="text-[10px] hidden sm:inline font-extrabold tracking-wide">Claro</span>';
+      btn.title = isLight ? 'Cambiar a modo oscuro' : 'Cambiar a modo claro';
+    }
+
+    function toggleColorMode() {
+      const htmlEl = document.documentElement;
+      const isNowLight = htmlEl.classList.toggle('light-mode');
+      localStorage.setItem('kancha_theme_mode', isNowLight ? 'light' : 'dark');
+      updateThemeToggleButton();
+      showToast(isNowLight ? 'Modo claro activado' : 'Modo oscuro activado', 'success');
+    }
+
     async function registrarVisita(tipoPagina, categoryId = null) {
       if (!supabaseClient) return;
       try {
@@ -222,7 +358,7 @@
   </script>
 
   <header class="bg-[#030704]/90 border-b border-emerald-950/80 px-3.5 py-3 sticky top-0 z-40 backdrop-blur-xl shadow-2xl space-y-2.5">
-    <div class="max-w-5xl mx-auto flex items-center justify-between gap-3">
+    <div class="max-w-5xl mx-auto flex items-center justify-between gap-2 sm:gap-3">
       <div class="flex items-center gap-2.5 min-w-0">
         <div id="headerTournamentLogo" class="w-10 h-10 rounded-2xl border border-emerald-500/50 shadow-[0_0_15px_rgba(16,185,129,0.3)] flex items-center justify-center bg-gradient-to-br from-emerald-950 to-black overflow-hidden shrink-0 animate-glow">
           <img src="https://raw.githubusercontent.com/Kanchapro/KanchaPro/main/icon.png" alt="Logo" class="w-full h-full object-cover" onerror="this.src=FALLBACK_LOGO">
@@ -233,15 +369,18 @@
         </div>
       </div>
 
-      <div class="flex items-center gap-2 shrink-0">
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button id="themeToggleBtn" type="button" onclick="toggleColorMode()" class="text-[11px] px-2.5 sm:px-3 py-1.5 bg-emerald-950/60 hover:bg-emerald-900/60 text-emerald-300 rounded-xl font-bold border border-emerald-500/40 transition flex items-center gap-1.5 shadow-lg" title="Cambiar entre modo claro y oscuro">
+          <span>☀️</span> <span class="text-[10px] hidden sm:inline font-extrabold tracking-wide">Claro</span>
+        </button>
         <a id="headerInstagramBtn" href="#" target="_blank" class="hidden text-[11px] px-3 py-1.5 bg-gradient-to-r from-purple-600 via-pink-600 to-amber-500 hover:opacity-90 text-white font-black rounded-xl transition items-center gap-1.5 shadow-[0_4px_15px_rgba(236,72,153,0.3)]" title="Seguir en Instagram">
           <span>📸</span> <span class="text-[10px] hidden sm:inline">Instagram</span>
         </a>
-        <a href="admin.html" class="text-[11px] px-3 py-1.5 bg-emerald-950/60 hover:bg-emerald-900/60 text-emerald-300 rounded-xl font-bold border border-emerald-500/40 transition flex items-center gap-1.5 shadow-lg group" title="Panel Administrador">
+        <a href="admin.html" class="text-[11px] px-2.5 sm:px-3 py-1.5 bg-emerald-950/60 hover:bg-emerald-900/60 text-emerald-300 rounded-xl font-bold border border-emerald-500/40 transition flex items-center gap-1.5 shadow-lg group" title="Panel Administrador">
           <span class="group-hover:rotate-45 transition-transform duration-300">⚙️</span> 
           <span class="text-[10px] hidden sm:inline font-extrabold tracking-wide">Administración</span>
         </a>
-        <button onclick="trackShareEvent(); shareTournamentWhatsApp();" class="text-[11px] px-3 py-1.5 bg-gradient-to-r from-emerald-600 to-green-600 hover:from-emerald-500 hover:to-green-500 text-black font-black rounded-xl transition flex items-center gap-1.5 shadow-[0_4px_15px_rgba(16,185,129,0.3)]" title="Compartir en WhatsApp">
+        <button onclick="trackShareEvent(); shareTournamentWhatsApp();" class="text-[11px] px-2.5 sm:px-3 py-1.5 bg-gradient-to-r from-emerald-600 to-green-600 hover:from-emerald-500 hover:to-green-500 text-black font-black rounded-xl transition flex items-center gap-1.5 shadow-[0_4px_15px_rgba(16,185,129,0.3)]" title="Compartir en WhatsApp">
           <span>💬</span> <span class="text-[10px] hidden sm:inline">Compartir</span>
         </button>
       </div>
@@ -274,7 +413,7 @@
       
       <div class="space-y-3 max-w-2xl mx-auto relative z-10">
         <span class="bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 text-[10px] font-black tracking-widest uppercase px-3 py-1 rounded-full">Plataforma Oficial de Gestión</span>
-        <h2 class="text-xl sm:text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 via-white to-emerald-400 tracking-wide drop-shadow-sm">El Software Definitivo para Torneos de Fútbol</h2>
+        <h2 class="text-xl sm:text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-emerald-600 to-teal-500 dark:from-emerald-300 dark:via-white dark:to-emerald-400 tracking-wide drop-shadow-sm">El Software Definitivo para Torneos de Fútbol</h2>
         <p class="text-xs sm:text-sm text-slate-300 leading-relaxed font-medium">Administra y sigue campeonatos barriales, ligas juveniles y torneos de futsal con precisión profesional. Tablas automatizadas, fixtures en vivo, goleadores y tribunal de disciplina en tiempo real.</p>
       </div>
 
@@ -831,6 +970,8 @@
     function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
 
     window.addEventListener('DOMContentLoaded', async () => {
+      updateThemeToggleButton();
+
       const savedColor = localStorage.getItem('kancha_theme_color');
       if (savedColor) {
         document.documentElement.style.setProperty('--theme-color', savedColor);
